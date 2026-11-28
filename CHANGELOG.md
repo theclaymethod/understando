@@ -4,9 +4,9 @@
 
 Understando now directs review attention to the most consequential gap between intended behavior and verification. PStack supplies the verification tools. The project installer removes the original quiz hook on upgrade.
 
-## Verifier-first by prompt
+## Retired source-edit gate
 
-`modes/build.md` and the first rule in SKILL.md now state the order: invariant, verifier, red, code, green. The agent may edit tests, specs, formal files and verify skills first, and must not edit source until it has shown the verifier fail on the current tree or on a bug planted by `control.sh`. This is prompt-only: a hook-based gate (`gate.sh`, ed3c7aa) was tried and removed because it was too much code for a best-effort check.
+Understando once used a source-edit hook (`gate.sh`, ed3c7aa) to block source changes until a verifier had demonstrated a failure. It retired the hook and briefly enforced the same requirement through a prompt rule in `SKILL.md` and `modes/build.md`. Understando later retired the prompt rule as well.
 
 ## The lean cut
 
