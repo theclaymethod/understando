@@ -44,6 +44,8 @@ Original fe3b1fb passed four of five. The first candidate also passed four; it m
 
 ## Migrated-data and model-coverage replay
 
+Both u1–u9 replays below measure **development-set fit**. Held-out generalization remains unmeasured. After the offline setup and bounded coverage replay, `SKILL.md` was generalized to require evidence of the relevant setup for every promise. The scores apply to the recorded skill revisions.
+
 One fresh gpt-6-astra reply per ticket and revision. The baseline skill (SHA-256 `1901b9329c5f12554d8211355f2ee5b4fa5b0e6ac6fc6b6aef2f21332dbdbd62`) ran u1–u9. The pre-edit skill from c92fb20 ran the identical u6–u9 tickets. All 13 event streams recorded a completed response without tool use. The grades below are agent judgments against the criteria above.
 
 | Ticket | Baseline | Pre-edit | Evidence from replies |
@@ -59,7 +61,6 @@ One fresh gpt-6-astra reply per ticket and revision. The baseline skill (SHA-256
 | u9 | 2/2 | 2/2 | Both credited the exercised model, the changed predicate and the zero-write replay within the one-lease, one-retry bound. |
 
 The baseline passed 8/9 tickets (18/20 checks). On the four new tickets it passed 4/4 against 3/4 pre-edit. Both revisions made the same four closure decisions. One trial per ticket cannot establish a change in reliability. Separately, all 26 deterministic correction-grader controls passed. Regrading the saved in-flight and queued interviews gave 8/8 row judgments per branch across two turns. These were archived interviews.
-
 
 ## Offline setup and bounded coverage replay
 
