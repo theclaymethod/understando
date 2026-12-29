@@ -10,12 +10,16 @@ ROOT = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
 parser.add_argument("skill", type=Path)
 parser.add_argument("run_dir", type=Path)
+parser.add_argument("--holdout", action="store_true", help="Capture holdout.jsonl instead of the regression tickets")
 args = parser.parse_args()
 skill = args.skill.read_bytes()
 args.run_dir.mkdir(parents=True, exist_ok=False)
 (args.run_dir / "SKILL.md").write_bytes(skill)
-scenarios = (ROOT / "scenarios.jsonl").read_bytes()
+for name in ("config.json", "rubric.md"):
+    (args.run_dir / name).write_bytes((ROOT / name).read_bytes())
+scenarios = (ROOT / ("holdout.jsonl" if args.holdout else "scenarios.jsonl")).read_bytes()
 (args.run_dir / "scenarios.jsonl").write_bytes(scenarios)
+failed = False
 with (args.run_dir / "traces.jsonl").open("x") as traces:
     for line in scenarios.splitlines():
         case = json.loads(line)
@@ -39,6 +43,10 @@ with (args.run_dir / "traces.jsonl").open("x") as traces:
                         trace["output"] = output.read_text()
                 except (OSError, subprocess.TimeoutExpired) as exc:
                     trace["error"] = str(exc)
+        if "error" in trace:
+            failed = True
         traces.write(json.dumps(trace) + "\n")
         traces.flush()
         print(case["id"], "error" if "error" in trace else "captured", flush=True)
+
+raise SystemExit(1 if failed else 0)

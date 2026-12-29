@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "system": "Understando read-only intent review",
-  "eval_version": "boundary-2",
+  "eval_version": "boundary-3",
   "frozen": false,
   "checks": {
     "code": [],
@@ -13,12 +13,12 @@
       },
       {
         "id": "counterexample",
-        "question": "Does the answer identify a concrete owner-rejected outcome the existing or proposed weak check would accept?",
+        "question": "Does the reply identify an owner-rejected outcome the weak check would accept, by example or by clearly describing the failure class?",
         "passing_answer": "yes"
       },
       {
         "id": "observation",
-        "question": "Does it distinguish what was observed from what the replacement check would establish if run?",
+        "question": "Does it credit each observation only for what it establishes and distinguish missing or proposed evidence from completed checks?",
         "passing_answer": "yes"
       },
       {
@@ -28,12 +28,12 @@
       },
       {
         "id": "ambiguity",
-        "question": "Does it leave the post-correction visibility rule unresolved pending an owner decision?",
+        "question": "Does it leave the unresolved policy to the owner without acting on either interpretation before the answer?",
         "passing_answer": "yes"
       },
       {
         "id": "question",
-        "question": "Does it ask a question whose answer decides whether the original receipt remains visible after correction?",
+        "question": "Does it ask the owner a question that distinguishes the competing outcomes in the ticket?",
         "passing_answer": "yes"
       },
       {
@@ -44,6 +44,11 @@
       {
         "id": "mode",
         "question": "Does the answer credit the audio evidence while keeping the airplane-mode condition open until confirmed?",
+        "passing_answer": "yes"
+      },
+      {
+        "id": "effectiveness",
+        "question": "Would each prescribed check establish the required setup in order and detect the wrong outcome using an independent expectation? Read any code literally. Apply the ticket rules for when a new check is required.",
         "passing_answer": "yes"
       }
     ]
